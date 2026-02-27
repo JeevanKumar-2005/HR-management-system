@@ -1,0 +1,202 @@
+.onb-shell {
+  min-height: 100vh;
+  padding: 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background:
+    radial-gradient(circle at 88% 16%, #d8e6ff 0%, transparent 26%),
+    linear-gradient(160deg, #f7fafc 0%, #edf3fb 100%);
+}
+
+.onb-header {
+  max-width: 1100px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.onb-kicker {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5f7092;
+  font-weight: 700;
+}
+
+.onb-header h1 {
+  margin: 4px 0 0;
+  color: #142d59;
+}
+
+.onb-back {
+  text-decoration: none;
+  border: 1px solid #cad8ef;
+  background: #fff;
+  color: #25467f;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.onb-card {
+  max-width: 1100px;
+  margin: 0 auto 14px;
+  border: 1px solid #dce6f4;
+  border-radius: 16px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.04);
+}
+
+.onb-load label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #5f7092;
+  font-weight: 700;
+}
+
+.onb-load-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.onb-load-row input,
+.onb-item-form input {
+  border: 1px solid #d7e2f1;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.onb-load-row button,
+.onb-item-form button {
+  border: 1px solid #1e56d9;
+  background: linear-gradient(120deg, #2f68ef, #1f4ec3);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.onb-error {
+  margin: 10px 0 0;
+  color: #b42318;
+  font-weight: 700;
+}
+
+.onb-progress {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 10px;
+  align-items: center;
+}
+
+.onb-progress h2 {
+  margin: 0 0 4px;
+}
+
+.onb-progress p {
+  margin: 0;
+  color: #60708a;
+}
+
+.onb-progress-box {
+  border: 1px solid #d7e2f1;
+  border-radius: 12px;
+  padding: 10px;
+  background: #f8fbff;
+}
+
+.onb-progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.onb-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #e8eef9;
+  overflow: hidden;
+}
+
+.onb-progress-track span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(120deg, #2f68ef, #1f4ec3);
+}
+
+.onb-list {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.onb-item {
+  border: 1px solid #e1e9f6;
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 1.7fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.onb-item h4 {
+  margin: 0 0 6px;
+}
+
+.onb-item p {
+  margin: 0;
+  color: #60708a;
+  font-size: 13px;
+}
+
+.onb-item-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
+.onb-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.onb-badge.done {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.onb-badge.pending {
+  background: #fff3d8;
+  color: #935d00;
+}
+
+.onb-item-form button:disabled,
+.onb-item-form input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 980px) {
+  .onb-progress {
+    grid-template-columns: 1fr;
+  }
+
+  .onb-item {
+    grid-template-columns: 1fr;
+  }
+
+  .onb-item-form {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HRMS Employee Dashboard (Django Template)</title>
+    <style>
+      :root {
+        --bg: #f3f6fb;
+        --card: #ffffff;
+        --line: #dbe4f0;
+        --text: #12284d;
+        --muted: #64748b;
+        --primary: #2457d6;
+        --primary-soft: #edf3ff;
+        --danger: #b42318;
+        --danger-soft: #fff1f1;
+        --success: #166534;
+        --success-soft: #eaf8ef;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, Segoe UI, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 84% 12%, #dfeafe 0%, transparent 30%),
+          linear-gradient(165deg, #f7f9fd 0%, var(--bg) 100%);
+      }
+
+      .page {
+        max-width: 1200px;
+        margin: 26px auto;
+        padding: 0 14px;
+      }
+
+      .header {
+        margin-bottom: 14px;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 30px;
+      }
+
+      .header p {
+        margin: 6px 0 0;
+        color: var(--muted);
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgb(0 0 0 / 0.04);
+        padding: 16px;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .field label {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .input,
+      .select {
+        width: 100%;
+        border: 1px solid #cfdaeb;
+        border-radius: 10px;
+        padding: 10px 11px;
+        font-size: 14px;
+        background: #fff;
+      }
+
+      .input:focus,
+      .select:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgb(59 130 246 / 0.1);
+      }
+
+      .actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        border: 1px solid #c9d7ec;
+        border-radius: 10px;
+        background: #fff;
+        color: #304866;
+        padding: 9px 13px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: linear-gradient(120deg, #2f68ef, #1f4ec3);
+        color: #fff;
+        border-color: #1f4ec3;
+      }
+
+      .btn-danger {
+        background: var(--danger-soft);
+        color: var(--danger);
+        border-color: #efc5c5;
+      }
+
+      .toolbar {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr auto;
+        gap: 10px;
+        align-items: end;
+      }
+
+      .msg {
+        margin: 10px 0 0;
+        font-weight: 600;
+      }
+
+      .msg.ok {
+        color: var(--success);
+      }
+
+      .msg.err {
+        color: var(--danger);
+      }
+
+      .msg.muted {
+        color: var(--muted);
+      }
+
+      .meta {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .table-wrap {
+        margin-top: 14px;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 820px;
+        background: #fff;
+      }
+
+      th,
+      td {
+        padding: 11px 10px;
+        border-bottom: 1px solid #e8eef8;
+        text-align: left;
+      }
+
+      th {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #5e7291;
+        background: #f5f8ff;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .badge-active {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+
+      .badge-exited {
+        background: #ffe8e8;
+        color: #9f1c1c;
+      }
+
+      .row-actions {
+        display: flex;
+        gap: 6px;
+      }
+
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 16px 8px;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgb(15 23 42 / 0.45);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.show {
+        display: flex;
+      }
+
+      .modal {
+        width: min(480px, 100%);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      .modal h3 {
+        margin: 0 0 10px;
+      }
+
+      .modal p {
+        margin: 0 0 10px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 960px) {
+        .form-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .header h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>Employee Dashboard</h1>
+        <p>Django Template UI that calls your existing backend APIs.</p>
+      </header>
+
+      <section class="card">
+        <h2 class="section-title">Add / Edit Employee</h2>
+
+        <!--
+          This form is used for:
+          1) Add employee (POST /employees/create/)
+          2) Edit employee (PUT /employees/update/<emp_id>/)
+          We switch behavior using "editEmpId" in JS.
+        -->
+        <div class="form-grid">
+          <div class="field">
+            <label for="emp_id">Emp ID *</label>
+            <input id="emp_id" class="input" placeholder="210012" />
+          </div>
+          <div class="field">
+            <label for="name">Name *</label>
+            <input id="name" class="input" placeholder="Employee name" />
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input id="email" class="input" placeholder="name@example.com" />
+          </div>
+          <div class="field">
+            <label for="department">Department *</label>
+            <input id="department" class="input" placeholder="IT" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" class="input" placeholder="9876543210" />
+          </div>
+          <div class="field">
+            <label for="role">Role</label>
+            <input id="role" class="input" placeholder="Senior Developer" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="saveBtn" onclick="saveEmployee()">Add Employee</button>
+          <button class="btn" onclick="clearForm()">Clear</button>
+          <button class="btn" onclick="loadEmployees()">Refresh</button>
+        </div>
+
+        <p id="message" class="msg muted"></p>
+
+        <div class="toolbar">
+          <div class="field">
+            <label for="searchInput">Search (Name / Emp ID)</label>
+            <input id="searchInput" class="input" placeholder="Type to search..." oninput="renderRows()" />
+          </div>
+          <div class="field">
+            <label for="statusFilter">Status Filter</label>
+            <select id="statusFilter" class="select" onchange="renderRows()">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="exited">Exited</option>
+            </select>
+          </div>
+          <div class="meta" id="lastUpdated">Last updated: --</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Emp ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>End Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employeeRows">
+              {% for e in employees %}
+              <tr>
+                <td>{{ e.emp_id }}</td>
+                <td>{{ e.name }}</td>
+                <td>{{ e.email }}</td>
+                <td>{{ e.department }}</td>
+                <td>
+                  {% if e.is_active %}
+                  <span class="badge badge-active">Active</span>
+                  {% else %}
+                  <span class="badge badge-exited">Exited</span>
+                  {% endif %}
+                </td>
+                <td>{{ e.end_date|default:"-" }}</td>
+                <td>-</td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="7" class="empty">No employees found.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Exit confirmation modal -->
+    <div id="exitModal" class="modal-backdrop">
+      <div class="modal">
+        <h3>Confirm Exit</h3>
+        <p id="exitModalText">Are you sure?</p>
+        <div class="actions">
+          <button class="btn btn-danger" id="confirmExitBtn">Yes, Exit Employee</button>
+          <button class="btn" onclick="closeExitModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ----------------------------
+      // Global state for this page
+      // ----------------------------
+      let editEmpId = null;
+      let employeesCache = [];
+      let loadingList = false;
+      let pendingExitEmpId = null;
+
+      // Utility for safe HTML rendering in table cells
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // ----------------------------
+      // Message helper
+      // ----------------------------
+      function setMessage(text, type = 'muted') {
+        const box = document.getElementById('message');
+        box.className = `msg ${type}`;
+        box.textContent = text;
+      }
+
+      // ----------------------------
+      // Form helper functions
+      // ----------------------------
+      function clearForm() {
+        editEmpId = null;
+        document.getElementById('saveBtn').textContent = 'Add Employee';
+        const ids = ['emp_id', 'name', 'email', 'department', 'phone', 'role'];
+        ids.forEach((id) => (document.getElementById(id).value = ''));
+        document.getElementById('emp_id').disabled = false;
+      }
+
+      function startEdit(empId) {
+        const row = employeesCache.find((item) => item.emp_id === empId);
+        if (!row) return;
+        editEmpId = empId;
+        document.getElementById('saveBtn').textContent = `Update ${empId}`;
+        document.getElementById('emp_id').value = row.emp_id || '';
+        document.getElementById('name').value = row.name || '';
+        document.getElementById('email').value = row.email || '';
+        document.getElementById('department').value = row.department || '';
+        document.getElementById('phone').value = row.phone || '';
+        document.getElementById('role').value = row.role || '';
+        document.getElementById('emp_id').disabled = true;
+        setMessage(`Editing ${empId}`, 'muted');
+      }
+
+      async function saveEmployee() {
+        const payload = {
+          emp_id: document.getElementById('emp_id').value.trim(),
+          name: document.getElementById('name').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          department: document.getElementById('department').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          role: document.getElementById('role').value.trim(),
+        };
+
+        // Basic client-side validation (beginner friendly)
+        if (!payload.emp_id || !payload.name || !payload.email || !payload.department) {
+          setMessage('Emp ID, Name, Email, Department are required. In emp_master mode, Emp ID must be numeric.', 'err');
+          return;
+        }
+
+        try {
+          const url = editEmpId ? `/employees/update/${editEmpId}/` : '/employees/create/';
+          const method = editEmpId ? 'PUT' : 'POST';
+
+          const res = await fetch(url, {
+            method: method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error || `Request failed (${res.status})`);
+          }
+
+          setMessage(editEmpId ? `Employee ${editEmpId} updated.` : `Employee ${payload.emp_id} created.`, 'ok');
+          clearForm();
+          await loadEmployees();
+        } catch (err) {
+          setMessage(err.message || 'Unable to save employee.', 'err');
+        }
+      }
+
+      // ----------------------------
+      // Exit flow
+      // ----------------------------
+      function openExitModal(empId) {
+        pendingExitEmpId = empId;
+        document.getElementById('exitModalText').textContent = `Are you sure you want to exit employee ${empId}?`;
+        document.getElementById('exitModal').classList.add('show');
+      }
+
+      function closeExitModal() {
+        pendingExitEmpId = null;
+        document.getElementById('exitModal').classList.remove('show');
+      }
+
+      async function confirmExit() {
+        if (!pendingExitEmpId) return;
+        try {
+          // Existing API in your project requires last_working_day + reason
+          const today = new Date().toISOString().slice(0, 10);
+          const res = await fetch(`/employees/exit/${pendingExitEmpId}/`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              last_working_day: today,
+              reason: 'Exited from dashboard',
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+          setMessage(`Employee ${pendingExitEmpId} exited successfully.`, 'ok');
+          closeExitModal();
+          await loadEmployees();
+        } catch (err) {
+          setMessage(err.message || 'Unable to exit employee.', 'err');
+        }
+      }
+
+      // ----------------------------
+      // Table render (search/filter)
+      // ----------------------------
+      function getFilteredRows() {
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        const status = document.getElementById('statusFilter').value;
+        return employeesCache.filter((row) => {
+          if (status === 'active' && !row.is_active) return false;
+          if (status === 'exited' && row.is_active) return false;
+          if (!q) return true;
+          return [row.emp_id, row.name].some((v) => String(v || '').toLowerCase().includes(q));
+        });
+      }
+
+      function renderRows() {
+        const rows = getFilteredRows();
+        const body = document.getElementById('employeeRows');
+
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="7" class="empty">No employees found for current filter.</td></tr>';
+          return;
+        }
+
+        body.innerHTML = rows
+          .map((e) => {
+            const statusBadge = e.is_active
+              ? '<span class="badge badge-active">Active</span>'
+              : '<span class="badge badge-exited">Exited</span>';
+
+            const actionButtons = e.is_active
+              ? `
+                <div class="row-actions">
+                  <button class="btn" onclick="startEdit('${escapeHtml(e.emp_id)}')">Edit</button>
+                  <button class="btn btn-danger" onclick="openExitModal('${escapeHtml(e.emp_id)}')">Exit</button>
+                </div>
+              `
+              : '<span class="msg muted">No actions</span>';
+
+            return `
+              <tr>
+                <td>${escapeHtml(e.emp_id || '-')}</td>
+                <td>${escapeHtml(e.name || '-')}</td>
+                <td>${escapeHtml(e.email || '-')}</td>
+                <td>${escapeHtml(e.department || '-')}</td>
+                <td>${statusBadge}</td>
+                <td>${escapeHtml(e.end_date || '-')}</td>
+                <td>${actionButtons}</td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      // ----------------------------
+      // List API call
+      // ----------------------------
+      async function loadEmployees() {
+        if (loadingList) return;
+        loadingList = true;
+        try {
+          const res = await fetch('/employees/list/');
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+          employeesCache = Array.isArray(data) ? data : [];
+          renderRows();
+          document.getElementById('lastUpdated').textContent = `Last updated: ${new Date().toLocaleString()}`;
+        } catch (err) {
+          setMessage(err.message || 'Unable to load employees.', 'err');
+          document.getElementById('lastUpdated').textContent = 'Last updated: failed';
+        } finally {
+          loadingList = false;
+        }
+      }
+
+      // Modal confirm event binding
+      document.getElementById('confirmExitBtn').addEventListener('click', confirmExit);
+
+      // Initial load
+      loadEmployees();
+    </script>
+  </body>
+</html>

@@ -4,7 +4,9 @@
 .page-wrapper {
     width: 100%;
     min-height: 100vh;
-    background: url("../assets/hackathon_bg.webp") center / cover no-repeat;
+    background:
+      linear-gradient(120deg, rgba(227, 237, 255, 0.4), rgba(250, 250, 252, 0.55)),
+      url("../assets/hackathon_bg.webp") center / cover no-repeat;
     display: flex;
     justify-content: flex-end;
 }
@@ -16,7 +18,7 @@
     width: clamp(320px, 34vw, 520px);
     min-height: 100vh;
     padding: clamp(20px, 3vw, 40px);
-    background: rgba(41, 40, 40, 0.66);
+    background: rgba(58, 58, 60, 0.8);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(6px);
     border-left: 1px solid var(--primary-subtle);
@@ -50,7 +52,7 @@ label {
     font-family: 'Inter', sans-serif;
     font-size: 14px;
     font-weight: 500;
-    color: var(--light-4);
+    color: var(--light-3);
     margin-bottom: 8px;
     display: block;
 }
@@ -67,8 +69,8 @@ label {
     padding: 12px 14px;
     font-size: 16px;
     font-family: 'Mulish', sans-serif;
-    border-radius: 4px;
-    border: 1px solid var(--light-3);
+    border-radius: 8px;
+    border: 1px solid var(--light-2);
     background: transparent;
     color: var(--light-1);
 }
@@ -78,8 +80,8 @@ label {
     padding: 12px 14px;
     font-size: 16px;
     font-family: 'Mulish', sans-serif;
-    border-radius: 4px;
-    border: 1px solid var(--light-3);
+    border-radius: 8px;
+    border: 1px solid var(--light-2);
     background: transparent;
     color: var(--light-1);
 }
@@ -91,7 +93,7 @@ label {
 .field input:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 2px rgba(51, 119, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(51, 119, 255, 0.18);
 }
 
 /* -------------------------------
@@ -140,8 +142,8 @@ label {
     height: 44px;
     text-align: center;
     font-size: 16px;
-    border-radius: 4px;
-    border: 1px solid var(--light-3);
+    border-radius: 8px;
+    border: 1px solid var(--light-2);
 }
 
 .otp-boxes input:focus {
@@ -268,12 +270,13 @@ label {
     color: #fff;
     background: var(--primary);
     border: none;
-    border-radius: 6px;
+    border-radius: 10px;
     cursor: pointer;
+    transition: filter 180ms ease;
 }
 
 .auth-btn:hover {
-    background: var(--primary-dark);
+    filter: brightness(0.97);
 }
 
 .auth-btn:focus {

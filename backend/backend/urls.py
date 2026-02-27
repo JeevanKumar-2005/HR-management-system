@@ -14,8 +14,12 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.shortcuts import redirect
 from django.urls import include, path
 
 urlpatterns = [
+    path('admin/', lambda request: redirect('/employees/live/')),
+    path('admin/login/', lambda request: redirect('/employees/live/')),
+    path('admin/<path:any_path>/', lambda request, any_path: redirect('/employees/live/')),
     path('', include('hackathon.urls')),
 ]

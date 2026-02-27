@@ -1,0 +1,92 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unified Employee Profile</title>
+    <link rel="stylesheet" href="{% static 'hackathon/css/employee_profile.css' %}" />
+  </head>
+  <body>
+    <div class="profile-page">
+      <header class="profile-header card">
+        <div>
+          <p class="kicker">Unified Employee Profile</p>
+          <h1>{{ personal.name|default:"Not Available" }}</h1>
+          <p class="sub">Employee ID: <strong>{{ emp_id|default:"Not Available" }}</strong></p>
+        </div>
+        <span class="status {% if personal.status == 'Active' %}active{% else %}exited{% endif %}">
+          {{ personal.status|default:"Not Available" }}
+        </span>
+      </header>
+
+      <section class="card finder">
+        <form method="get" onsubmit="event.preventDefault(); goToProfile();">
+          <label for="emp_id_input">Load By Employee ID</label>
+          <div class="finder-row">
+            <input id="emp_id_input" placeholder="Enter Employee ID (example: 210001)" />
+            <button type="submit">Load Profile</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Personal Details</h2>
+          <div class="row"><span>Name</span><strong>{{ personal.name|default:"Not Available" }}</strong></div>
+          <div class="row"><span>Email</span><strong>{{ personal.email|default:"Not Available" }}</strong></div>
+          <div class="row"><span>Phone</span><strong>{{ personal.phone|default:"Not Available" }}</strong></div>
+          <div class="row"><span>Department</span><strong>{{ personal.department|default:"Not Available" }}</strong></div>
+          <div class="row"><span>Role</span><strong>{{ personal.role|default:"Not Available" }}</strong></div>
+        </article>
+
+        <article class="card">
+          <h2>Bank Details</h2>
+          <div class="row"><span>Bank Name</span><strong>{{ bank.bank_name|default:"Not Available" }}</strong></div>
+          <div class="row"><span>Account Number</span><strong>{{ bank.account_number|default:"Not Available" }}</strong></div>
+          <div class="row"><span>IFSC</span><strong>{{ bank.ifsc|default:"Not Available" }}</strong></div>
+        </article>
+
+        <article class="card">
+          <h2>Compliance Details</h2>
+          <div class="row"><span>PAN</span><strong>{{ compliance.pan|default:"Not Available" }}</strong></div>
+          <div class="row"><span>Aadhar</span><strong>{{ compliance.aadhar|default:"Not Available" }}</strong></div>
+          <div class="row"><span>PF</span><strong>{{ compliance.pf|default:"Not Available" }}</strong></div>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>CTC Timeline</h2>
+        {% if ctc_timeline %}
+          <ol class="timeline">
+            {% for item in ctc_timeline %}
+              <li>
+                <div class="dot"></div>
+                <div class="content">
+                  <h3>CTC: {{ item.ctc_amount|default:"Not Available" }}</h3>
+                  <p>Effective Date: {{ item.effective_date|default:"Not Available" }}</p>
+                  {% if item.end_date %}
+                    <p>End Date: {{ item.end_date }}</p>
+                  {% endif %}
+                  {% if item.notes %}
+                    <p>Notes: {{ item.notes }}</p>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <p class="empty">No CTC history available.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <script>
+      function goToProfile() {
+        const empId = (document.getElementById('emp_id_input').value || '').trim();
+        if (!empId) return;
+        window.location.href = `/employees/profile-view/${encodeURIComponent(empId)}/`;
+      }
+    </script>
+  </body>
+</html>

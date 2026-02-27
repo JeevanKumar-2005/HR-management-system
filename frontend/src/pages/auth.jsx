@@ -40,7 +40,7 @@ function AuthPage() {
 
   useEffect(() => {
     if (status === 'ready' && user) {
-      navigate('/home', { replace: true })
+      navigate('/employees', { replace: true })
     }
   }, [navigate, status, user])
 
@@ -159,7 +159,7 @@ function AuthPage() {
       } else {
         await signIn({ username, password })
       }
-      navigate('/home')
+      navigate('/employees')
     } catch (err) {
       setErrorMessage(err?.message || 'Login failed')
     } finally {
@@ -405,7 +405,16 @@ function AuthPage() {
                 <input
                   type="text"
                   value={registerPhone}
-                  onChange={(e) => setRegisterPhone(e.target.value)}
+                  onChange={(e) =>
+                    setRegisterPhone(
+                      String(e.target.value || '')
+                        .replace(/\D+/g, '')
+                        .slice(0, 10)
+                    )
+                  }
+                  maxLength={10}
+                  inputMode="numeric"
+                  pattern="[0-9]{0,10}"
                   disabled={registerSubmitting}
                 />
               </div>

@@ -1,0 +1,94 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Onboarding Checklist</title>
+    <link rel="stylesheet" href="{% static 'hackathon/css/onboarding_checklist.css' %}" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="card head">
+        <div>
+          <p class="kicker">Onboarding Checklist & Document Collection</p>
+          <h1>{{ employee.name|default:"Not Available" }}</h1>
+          <p class="sub">
+            Employee ID: <strong>{{ employee.emp_id }}</strong>
+          </p>
+        </div>
+        <div class="progress-box">
+          <span class="progress-label">{{ completed_count }}/{{ total_count }} Completed</span>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: {{ progress_percent }}%;"></div>
+          </div>
+          <span class="progress-percent">{{ progress_percent }}%</span>
+        </div>
+      </header>
+
+      {% if messages %}
+        <section class="card alerts">
+          {% for message in messages %}
+            <p class="alert {% if message.tags == 'success' %}ok{% else %}err{% endif %}">
+              {{ message }}
+            </p>
+          {% endfor %}
+        </section>
+      {% endif %}
+
+      <section class="card">
+        <h2>Checklist Items</h2>
+        <p class="muted">Submit a document entry for each item. Status updates automatically.</p>
+
+        <div class="rows">
+          {% for row in checklist_rows %}
+            <article class="row">
+              <div class="left">
+                <h3>{{ row.item_label }}</h3>
+                <p class="meta">
+                  {% if row.latest_document %}
+                    Last submitted: {{ row.latest_document.document_value }}
+                  {% else %}
+                    Not Submitted
+                  {% endif %}
+                </p>
+                {% if row.latest_document and row.latest_document.notes %}
+                  <p class="meta">Notes: {{ row.latest_document.notes }}</p>
+                {% endif %}
+              </div>
+
+              <div class="status-col">
+                <span class="badge {% if row.is_completed %}done{% else %}pending{% endif %}">
+                  {% if row.is_completed %}Completed{% else %}Pending{% endif %}
+                </span>
+                {% if row.completed_at %}
+                  <small class="meta">Updated: {{ row.completed_at|date:"d M Y H:i" }}</small>
+                {% endif %}
+              </div>
+
+              <form method="post" class="submit-form">
+                {% csrf_token %}
+                <input type="hidden" name="item_key" value="{{ row.item_key }}" />
+                <input
+                  type="text"
+                  name="document_value"
+                  placeholder="Enter document number / URL / file reference"
+                  {% if row.is_completed %}disabled{% endif %}
+                />
+                <input
+                  type="text"
+                  name="notes"
+                  placeholder="Optional notes"
+                  {% if row.is_completed %}disabled{% endif %}
+                />
+                <button type="submit" {% if row.is_completed %}disabled{% endif %}>
+                  {% if row.is_completed %}Already Submitted{% else %}Submit{% endif %}
+                </button>
+              </form>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

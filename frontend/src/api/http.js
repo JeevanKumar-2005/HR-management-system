@@ -14,12 +14,25 @@ export async function httpJson(path, { method = 'GET', token, body } = {}) {
   const headers = { Accept: 'application/json' }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   if (token) headers.Authorization = `Bearer ${token}`
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 10000)
 
-  const res = await fetch(resolveUrl(path), {
-    method,
-    headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
-  })
+  let res
+  try {
+    res = await fetch(resolveUrl(path), {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: controller.signal,
+    })
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      throw new Error('Backend is taking too long. Please try again.')
+    }
+    throw err
+  } finally {
+    clearTimeout(timeout)
+  }
 
   const isJson = (res.headers.get('content-type') || '').includes('application/json')
   const payload = isJson ? await res.json() : null
